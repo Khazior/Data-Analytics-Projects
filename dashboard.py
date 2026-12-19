@@ -17,6 +17,21 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# ── Styling visual (sudut membulat) ──────────────────────────────────────────
+st.markdown(
+    """
+    <style>
+        div[data-testid="stPyplot"] img,
+        div[data-testid="stMainBlockContainer"] div[data-testid="stImage"] img,
+        section.main div[data-testid="stImage"] img {
+            border-radius: 14px;
+            overflow: hidden;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ── Palet warna konsisten ────────────────────────────────────────────────────
 PRIMARY   = "#4F81BD"
 SECONDARY = "#C0504D"
@@ -223,7 +238,7 @@ st.subheader("📈 Tren Order & Pendapatan Harian")
 col_chart, col_stat = st.columns([3, 1])
 
 with col_chart:
-    fig, ax1 = plt.subplots(figsize=(14, 4))
+    fig, ax1 = plt.subplots(figsize=(14, 5.4))
     ax2 = ax1.twinx()
 
     ax1.fill_between(
@@ -250,7 +265,7 @@ with col_chart:
     ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=9)
 
     fig.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 with col_stat:
     st.metric("Rata-rata Order/Hari", f"{daily_orders_df['order_count'].mean():.1f}")
