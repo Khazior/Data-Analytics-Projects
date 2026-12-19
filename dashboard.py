@@ -134,7 +134,7 @@ def create_rfm_df(df: pd.DataFrame) -> pd.DataFrame:
 @st.cache_data
 def load_data() -> pd.DataFrame:
     df = pd.read_csv(
-        r"c:\Users\ASUS\Downloads\data analisis dicoding\all_data.csv",
+        r"main/dashboard.py",
         low_memory=False,
     )
     for col in ["order_date", "delivery_date"]:
