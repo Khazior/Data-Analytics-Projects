@@ -18,6 +18,21 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# ── Styling visual (sudut membulat) ──────────────────────────────────────────
+st.markdown(
+    """
+    <style>
+        div[data-testid="stPyplot"] img,
+        div[data-testid="stMainBlockContainer"] div[data-testid="stImage"] img,
+        section.main div[data-testid="stImage"] img {
+            border-radius: 14px;
+            overflow: hidden;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ── Palet warna konsisten ────────────────────────────────────────────────────
 PRIMARY   = "#4F81BD"
 SECONDARY = "#C0504D"
@@ -133,8 +148,7 @@ def create_rfm_df(df: pd.DataFrame) -> pd.DataFrame:
 # ── Load & preprocess data ───────────────────────────────────────────────────
 
 @st.cache_data
-def load_data() -> pd.DataFrame:
-
+def load_data() -> pd.DataFrame:    
     base_dir = os.path.dirname(os.path.abspath(__file__))
     file_path = os.path.join(base_dir, "all_data.csv")
 
@@ -142,7 +156,6 @@ def load_data() -> pd.DataFrame:
         file_path,
         low_memory=False,
     )
-    
     for col in ["order_date", "delivery_date"]:
         df[col] = pd.to_datetime(df[col])
     df.sort_values("order_date", inplace=True)
@@ -229,7 +242,7 @@ st.subheader("📈 Tren Order & Pendapatan Harian")
 col_chart, col_stat = st.columns([3, 1])
 
 with col_chart:
-    fig, ax1 = plt.subplots(figsize=(14, 4))
+    fig, ax1 = plt.subplots(figsize=(14, 5.4))
     ax2 = ax1.twinx()
 
     ax1.fill_between(
@@ -256,7 +269,7 @@ with col_chart:
     ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=9)
 
     fig.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 with col_stat:
     st.metric("Rata-rata Order/Hari", f"{daily_orders_df['order_count'].mean():.1f}")
