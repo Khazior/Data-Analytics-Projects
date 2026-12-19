@@ -1,6 +1,7 @@
 # Dashboard Analisis Data Penjualan - Dicoding Collection
 # Jalankan dengan: streamlit run dashboard.py
 
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
