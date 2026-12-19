@@ -133,10 +133,15 @@ def create_rfm_df(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data
 def load_data() -> pd.DataFrame:
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    file_path = os.path.join(base_dir, "all_data.csv")
+
     df = pd.read_csv(
-        r"all_data.csv",
+        file_path,
         low_memory=False,
     )
+    
     for col in ["order_date", "delivery_date"]:
         df[col] = pd.to_datetime(df[col])
     df.sort_values("order_date", inplace=True)
